@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupplyTwin AI — Interactive User Manual &amp; Instructor Presentation Guide</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --elevated: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --indigo: #6366f1;
+      --pink: #ec4899;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    code, pre, .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+
+    aside {
+      background: #0f172a;
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 8px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand h1 {
+      font-size: 14px;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-btn:hover {
+      background: rgba(30, 41, 59, 0.8);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: rgba(6, 182, 212, 0.14);
+      border-color: rgba(6, 182, 212, 0.35);
+      color: #67e8f9;
+    }
+
+    .progress-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 20px;
+    }
+
+    .progress-bar-track {
+      height: 8px;
+      background: var(--elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    main {
+      padding: 32px 40px 64px;
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    .section { display: none; animation: fadeIn 0.2s ease; }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(6, 182, 212, 0.14);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 17px;
+      margin: 0 0 8px;
+      color: #f1f5f9;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid;
+    }
+    .pill-cyan { color: #67e8f9; border-color: rgba(6,182,212,0.4); background: rgba(6,182,212,0.12); }
+    .pill-emerald { color: #6ee7b7; border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.12); }
+    .pill-amber { color: #fcd34d; border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.12); }
+    .pill-indigo { color: #a5b4fc; border-color: rgba(99,102,241,0.4); background: rgba(99,102,241,0.12); }
+    .pill-red { color: #fca5a5; border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.12); }
+
+    .layer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .layer-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .layer-item:hover, .layer-item.selected {
+      border-color: var(--cyan);
+      transform: translateX(3px);
+    }
+
+    .layer-detail {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .algo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .algo-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .algo-btn.active {
+      background: rgba(6, 182, 212, 0.18);
+      border-color: var(--cyan);
+      color: #67e8f9;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(11, 17, 32, 0.6);
+    }
+
+    .step-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .step-check input {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--emerald);
+    }
+
+    .qa-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .qa-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 14px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .qa-a {
+      display: none;
+      padding: 0 16px 14px;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      border-top: 1px solid rgba(51, 65, 85, 0.5);
+      padding-top: 12px;
+    }
+
+    .qa-item.open .qa-a { display: block; }
+
+    .say-box {
+      background: rgba(16, 185, 129, 0.09);
+      border-left: 3px solid var(--emerald);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: #d1fae5;
+      margin-top: 8px;
+    }
+
+    .formula {
+      background: #070c18;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #67e8f9;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; }
+      main { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <aside>
+    <div>
+      <div class="brand">
+        <div class="brand-icon">ST</div>
+        <div>
+          <h1>SupplyTwin AI</h1>
+          <p>Walkthrough &amp; Instructor Manual</p>
+        </div>
+      </div>
+
+      <button class="nav-btn active" data-target="overview">1. What We Built &amp; Why</button>
+      <button class="nav-btn" data-target="architecture">2. System Architecture</button>
+      <button class="nav-btn" data-target="ai-engine">3. State Space &amp; 4 Algorithms</button>
+      <button class="nav-btn" data-target="database">4. PostgreSQL &amp; Transactions</button>
+      <button class="nav-btn" data-target="frontend3d">5. 3D Digital Twin &amp; UI</button>
+      <button class="nav-btn" data-target="instructor-demo">6. Live Instructor Demo Script</button>
+      <button class="nav-btn" data-target="viva-qa">7. Instructor Q&amp;A Prep</button>
+    </div>
+
+    <div class="progress-box">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;">
+        <span>Presentation Readiness</span>
+        <span id="progress-label" class="mono" style="color:var(--emerald);">0 / 6</span>
+      </div>
+      <div class="progress-bar-track">
+        <div id="progress-fill" class="progress-bar-fill"></div>
+      </div>
+      <p style="margin:0;font-size:11px;color:var(--muted);">
+        Check off steps in Section 6 as you practice your live class demo.
+      </p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- SECTION 1: OVERVIEW -->
+    <section id="overview" class="section active">
+      <span class="hero-badge">Project Walkthrough</span>
+      <h2>Retail-to-Wholesale Intelligent Route Finder</h2>
+      <p class="lead">
+        This manual explains every layer we built, why each engineering decision was made, and exactly how to present and defend the system to your AI course instructors.
+      </p>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="pill pill-cyan">AI Engine</span>
+          <h3 style="margin-top:10px;">4 Live Algorithms</h3>
+          <p style="font-size:13px;color:var(--muted);margin:0;">
+            BFS, DFS, UCS, and A* all run live in pure Python on a 32-node, 90-edge city road graph—zero hardcoded routes.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">Commercial Logic</span>
+          <h3 style="margin-top:10px;">Split-Order Restock</h3>
+          <p style="font-size:13px;color:var(--muted);margin:0;">
+            When no single warehouse has enough stock, the planner chains multi-stop pickups sequentially using the chosen algorithm.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-emerald">Database</span>
+          <h3 style="margin-top:10px;">PostgreSQL 16 + Locks</h3>
+          <p style="font-size:13px;color:var(--muted);margin:0;">
+            9 normalized tables with JSONB search traces, CHECK constraints, and <code class="mono">FOR UPDATE</code> row-locked fulfillment.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-indigo">3D Digital Twin</span>
+          <h3 style="margin-top:10px;">Three.js + Analytics</h3>
+          <p style="font-size:13px;color:var(--muted);margin:0;">
+            Interactive 3D city map with step-by-step frontier replay, live road closures, and Recharts performance graphs.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Why This Project Stands Out Academically</h3>
+        <p style="font-size:13.5px;color:#cbd5e1;">
+          Most student route-finding apps make two mistakes: (1) they connect 1 store directly to N warehouses (a depth-1 graph where BFS/DFS/UCS/A* all do the same thing), or (2) they pick the warehouse with SQL first and only run A* to draw a line.
+        </p>
+        <p style="font-size:13.5px;color:#cbd5e1;margin-bottom:0;">
+          We avoided both traps: stores sit inside a <strong>multi-hop urban road network</strong> (intersections, one-way streets, traffic multipliers, tolls, and decoy branches), and <strong>stock availability is part of the AI goal test</strong>—so out-of-stock warehouses are traversed as road junctions rather than accepted as goals.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>How We Built It (Phased Engineering)</h3>
+        <table>
+          <thead>
+            <tr><th>Phase</th><th>What Was Built</th><th>Key Files</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pill pill-cyan">Phase 0</span></td>
+              <td>Architecture specs, state-space math, PostgreSQL schema, Antigravity rules &amp; skills</td>
+              <td class="mono">docs/*.md, AGENTS.md, .agents/skills/</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-cyan">Phase 1</span></td>
+              <td>Pure-Python AI engine (BFS, DFS, UCS, A*, Haversine, Split Planner) + 7 unit tests</td>
+              <td class="mono">backend/app/ai_engine/, test_ai_engine.py</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-emerald">Phase 2</span></td>
+              <td>SQLAlchemy 2.0 ORM (9 tables), Alembic migration, 32-node seeder, atomic repositories</td>
+              <td class="mono">backend/app/models/, alembic/, db/seed.py</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-emerald">Phase 3</span></td>
+              <td>FastAPI REST API (17 routes), Argon2 + JWT RBAC auth, service adapters</td>
+              <td class="mono">backend/app/api/, services/, core/security.py</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-indigo">Phase 4</span></td>
+              <td>React + TypeScript + Tailwind shell, Login/Register, Dashboard, Inventory Matrix</td>
+              <td class="mono">frontend/src/pages/LoginPage, Dashboard, Inventory</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-indigo">Phase 5</span></td>
+              <td>3D Three.js Digital Twin, live edge disruption, multi-leg replay scrubber</td>
+              <td class="mono">frontend/src/components/network3d/, useSearchReplay.ts</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-amber">Phase 6</span></td>
+              <td>Recharts comparison charts, automated AI insight callouts, Audit History &amp; 3D reload</td>
+              <td class="mono">AlgorithmComparisonPanel.tsx, RequestHistoryPage.tsx</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ARCHITECTURE -->
+    <section id="architecture" class="section">
+      <span class="hero-badge">Clean Architecture</span>
+      <h2>Interactive Layered Architecture</h2>
+      <p class="lead">
+        Click any architectural layer below to see its exact responsibility, strict boundary rules, and source files.
+      </p>
+
+      <div class="layer-stack">
+        <div class="layer-item selected" data-layer="presentation">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>1. Presentation Layer — React + TypeScript + Three.js</strong>
+            <span class="pill pill-cyan">frontend/src/</span>
+          </div>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">
+            3D Digital Twin, Dashboard, Inventory Matrix, Recharts Analytics, and Request History.
+          </p>
+        </div>
+
+        <div class="layer-item" data-layer="api">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>2. API &amp; Auth Layer — FastAPI + Pydantic v2 + JWT RBAC</strong>
+            <span class="pill pill-indigo">backend/app/api/</span>
+          </div>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">
+            Validates HTTP requests, enforces RETAIL_MANAGER vs SUPPLY_ADMIN permissions, maps domain errors to HTTP codes.
+          </p>
+        </div>
+
+        <div class="layer-item" data-layer="service">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>3. Service Orchestration Layer — DB ↔ AI Adapter</strong>
+            <span class="pill pill-amber">backend/app/services/</span>
+          </div>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">
+            Converts live PostgreSQL tables into an immutable <code class="mono">SupplyNetwork</code> snapshot, runs AI algorithms, persists traces.
+          </p>
+        </div>
+
+        <div class="layer-item" data-layer="ai">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>4. Pure-Python AI Search Engine (Isolated Core)</strong>
+            <span class="pill pill-emerald">backend/app/ai_engine/</span>
+          </div>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">
+            100% pure Python stdlib only. Zero FastAPI, SQLAlchemy, or database imports allowed (enforced by AST unit test!).
+          </p>
+        </div>
+
+        <div class="layer-item" data-layer="persistence">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>5. Persistence Layer — PostgreSQL 16 + SQLAlchemy 2.0 + Alembic</strong>
+            <span class="pill pill-red">backend/app/models/ &amp; repositories/</span>
+          </div>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">
+            Owns all SQL, JSONB search trace storage, CHECK constraints, and row-locked inventory transfers.
+          </p>
+        </div>
+      </div>
+
+      <div id="layer-detail-box" class="layer-detail"></div>
+    </section>
+
+    <!-- SECTION 3: AI ENGINE -->
+    <section id="ai-engine" class="section">
+      <span class="hero-badge">Artificial Intelligence Core</span>
+      <h2>State-Space Model &amp; The 4 Search Algorithms</h2>
+      <p class="lead">
+        All four algorithms run on the exact same <code class="mono">SupplyProblem</code> object inside <code class="mono">backend/app/ai_engine/state_space.py</code>.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Formal State-Space Tuple</h3>
+          <ul style="font-size:13.5px;color:#cbd5e1;padding-left:18px;margin:0;">
+            <li><strong>States (V):</strong> 32 urban nodes (3 Retail, 6 Wholesale, 23 Intersections) with <code class="mono">(lat, lon)</code> and 3D <code class="mono">(x, y, z)</code>.</li>
+            <li><strong>Initial State (s₀):</strong> Requesting retail branch's <code class="mono">node_id</code> (e.g., <code class="mono">RET-DT</code>).</li>
+            <li><strong>Actions / Transitions:</strong> Unblocked outgoing directed edges sorted deterministically by <code class="mono">(to_node_id, edge_id)</code>.</li>
+            <li><strong>Goal Test IsGoal(n):</strong> Active wholesale node with <code class="mono">stock &gt;= req_qty</code> (Single Mode) or <code class="mono">stock &gt; 0</code> (Split Leg Mode).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Dual Cost Modes &amp; Haversine Heuristic</h3>
+          <p style="font-size:13px;color:#cbd5e1;margin:0 0 6px;">
+            <strong>1. TRAVEL_COST Mode:</strong> Minimizes effective road distance:
+          </p>
+          <div class="formula">cost(u, v) = distance_km * traffic_multiplier  (>= 1.0)<br>h(n) = min_{g in EligibleGoals} HaversineKm(n, g)</div>
+          <p style="font-size:13px;color:#cbd5e1;margin:8px 0 6px;">
+            <strong>2. LANDED_COST Mode:</strong> Minimizes transit $ + wholesale procurement $ via a virtual <code class="mono">SUPER_GOAL</code>:
+          </p>
+          <div class="formula">h(n) = min_{g in EligibleGoals} (HaversineKm(n, g) * 1.50 + P(g, alloc_qty))</div>
+          <p style="font-size:12px;color:var(--muted);margin:0;">
+            Because road distance &ge; straight-line Haversine distance and traffic &ge; 1.0, <strong>h(n) is provably admissible and consistent</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Interactive Algorithm Inspector</h3>
+        <div class="algo-tabs">
+          <button class="algo-btn active" data-algo="BFS">BFS (Breadth-First)</button>
+          <button class="algo-btn" data-algo="DFS">DFS (Depth-First)</button>
+          <button class="algo-btn" data-algo="UCS">UCS (Uniform Cost)</button>
+          <button class="algo-btn" data-algo="ASTAR">A* Search</button>
+          <button class="algo-btn" data-algo="SPLIT">Split-Order Planner</button>
+        </div>
+        <div id="algo-detail-box" style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DATABASE -->
+    <section id="database" class="section">
+      <span class="hero-badge">PostgreSQL 16</span>
+      <h2>9-Table Normalized Schema &amp; Atomic Fulfillment</h2>
+      <p class="lead">
+        Managed with SQLAlchemy 2.0 (<code class="mono">psycopg</code> v3) and Alembic migrations (<code class="mono">20261217_0001_initial_schema.py</code>).
+      </p>
+
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>Table</th><th>Purpose</th><th>Key Constraints / Features</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">users</td><td>Authentication &amp; RBAC</td><td>Argon2 password hash, <code class="mono">role IN ('RETAIL_MANAGER', 'SUPPLY_ADMIN')</code></td></tr>
+            <tr><td class="mono">graph_nodes</td><td>32 city vertices</td><td>Geographic <code class="mono">latitude/longitude</code> + 3D <code class="mono">x_coord/y_coord/z_coord</code> + <code class="mono">zone</code></td></tr>
+            <tr><td class="mono">graph_edges</td><td>90 directed road links</td><td><code class="mono">distance_km &gt; 0</code>, <code class="mono">traffic_multiplier &gt;= 1.0</code>, <code class="mono">is_blocked</code>, <code class="mono">is_one_way</code></td></tr>
+            <tr><td class="mono">stores</td><td>3 Retail + 6 Wholesale</td><td>1:1 FK to <code class="mono">graph_nodes.id</code>, <code class="mono">base_dispatch_fee &gt;= 0</code></td></tr>
+            <tr><td class="mono">products</td><td>12 retail SKUs</td><td>Unique SKU, category, unit, <code class="mono">default_reorder_level</code></td></tr>
+            <tr><td class="mono">inventory</td><td>108 store×product balances</td><td><code class="mono">CHECK (quantity &gt;= 0)</code>, <code class="mono">UNIQUE (store_id, product_id)</code>, wholesale unit price</td></tr>
+            <tr><td class="mono">supply_requests</td><td>Restock order lifecycle</td><td>Status (<code class="mono">ROUTED</code>, <code class="mono">FULFILLED</code>, <code class="mono">CANCELLED</code>), <code class="mono">is_split_order</code></td></tr>
+            <tr><td class="mono">search_runs</td><td>Algorithm performance metrics</td><td>1 row per single run, 4 rows per Compare All 4 (hops, cost, expanded, ms)</td></tr>
+            <tr><td class="mono">search_run_legs</td><td>Multi-stop legs &amp; traces</td><td>PostgreSQL <code class="mono">JSONB</code> columns for <code class="mono">path_node_ids</code>, <code class="mono">visited_order</code>, <code class="mono">frontier_snapshots</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>How Concurrency-Safe Atomic Fulfillment Works</h3>
+        <p style="font-size:13.5px;color:#cbd5e1;">
+          Inside <code class="mono">StoreInventoryRepository.fulfill_supply_request_atomic()</code>:
+        </p>
+        <ol style="font-size:13.5px;color:#cbd5e1;padding-left:20px;margin:0;">
+          <li>Locks the <code class="mono">supply_requests</code> row with <code class="mono">SELECT ... FOR UPDATE</code> and verifies <code class="mono">status == 'ROUTED'</code>.</li>
+          <li>Sorts all involved <code class="mono">inventory</code> IDs deterministically (preventing deadlocks) and acquires <code class="mono">FOR UPDATE</code> row locks.</li>
+          <li>Verifies every wholesale pickup leg still has <code class="mono">quantity &gt;= allocated_quantity</code>. If any wholesaler ran out of stock in the meantime, rolls back and returns HTTP <code class="mono">409 Conflict</code>.</li>
+          <li>Deducts each wholesale store's allocation, adds total units to the retail store, marks <code class="mono">FULFILLED</code>, and commits in one transaction.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 3D & FRONTEND -->
+    <section id="frontend3d" class="section">
+      <span class="hero-badge">Presentation &amp; 3D Twin</span>
+      <h2>3D Digital Twin &amp; Replay Architecture</h2>
+      <p class="lead">
+        Built with React 18, TypeScript, Tailwind CSS, <code class="mono">@react-three/fiber</code>, <code class="mono">@react-three/drei</code>, and <code class="mono">recharts</code>.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>3D Visual Legend (<code class="mono">SupplyNetwork3D.tsx</code>)</h3>
+          <ul style="font-size:13.5px;color:#cbd5e1;padding-left:18px;margin:0;">
+            <li><span class="pill pill-cyan">Cyan Beacon</span> Active Retail Store (<code class="mono">s₀</code>)</li>
+            <li><span class="pill pill-emerald">Emerald Warehouse Bar</span> Sufficient stock for single-hub restock</li>
+            <li><span class="pill pill-amber">Amber Warehouse Bar</span> Partial stock (eligible for Split-Order)</li>
+            <li><span class="pill pill-red">Red Ring / Silhouette</span> Out of stock (0 units, transit only)</li>
+            <li><span class="pill pill-indigo">Indigo Ring</span> Closed / Visited set during AI replay</li>
+            <li><span class="pill pill-amber">Pulsing Amber Ring</span> Active Frontier / Open set</li>
+            <li><span class="pill pill-cyan" style="border-color:rgba(236,72,153,0.5);color:#f9a8d4;background:rgba(236,72,153,0.12);">Pink Beam</span> Node being expanded at current replay step</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>4 Application Screens</h3>
+          <ul style="font-size:13.5px;color:#cbd5e1;padding-left:18px;margin:0;">
+            <li><strong>Login &amp; Register (<code class="mono">/login</code>):</strong> JWT login + one-click Demo Retail Manager &amp; Demo Supply Admin buttons.</li>
+            <li><strong>Dashboard (<code class="mono">/dashboard</code>):</strong> KPI cards + Low-Stock Alerts table with 1-click <em>"Restock with AI"</em> pre-fill.</li>
+            <li><strong>3D AI Route Lab (<code class="mono">/lab</code>):</strong> 3D Orbit / 2D Top-Down toggle, road disruption inspector, replay scrubber, Recharts comparison charts, and atomic fulfillment.</li>
+            <li><strong>Inventory Matrix (<code class="mono">/inventory</code>):</strong> Role-gated live stock &amp; wholesale price editing + Admin <em>"Zero"</em> stockout button.</li>
+            <li><strong>Request History (<code class="mono">/history</code>):</strong> Filterable PostgreSQL audit log with <em>"Open 3D Replay"</em> reloading historical JSONB traces.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: LIVE INSTRUCTOR DEMO -->
+    <section id="instructor-demo" class="section">
+      <span class="hero-badge">Presentation Playbook</span>
+      <h2>6-Step Live Instructor Demo Script</h2>
+      <p class="lead">
+        Follow these exact seeded scenarios in order during your presentation. Check each box as you rehearse!
+      </p>
+
+      <label class="step-check">
+        <input type="checkbox" class="demo-check" data-key="s1" />
+        <div>
+          <strong>Step 1: Start &amp; Log In as Retail Manager</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">
+            Open <code class="mono">http://localhost:5173</code> and click <strong>Demo Retail Manager</strong> (<code class="mono">manager@downtown.retail</code>). Point out that <code class="mono">s₀</code> is scoped to <strong>RET-DT</strong> and the Dashboard immediately flags low-stock items.
+          </p>
+          <div class="say-box">
+            <strong>What to say:</strong> "Our system uses JWT role-based access control. As Downtown Retail Manager, my initial state s₀ is scoped to RET-DT, and low-stock triggers let us launch AI restock routing in one click."
+          </div>
+        </div>
+      </label>
+
+      <label class="step-check">
+        <input type="checkbox" class="demo-check" data-key="s2" />
+        <div>
+          <strong>Step 2: Demonstrate All 4 Algorithms Diverging (SKU-BEV-001, Qty 50)</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">
+            On Dashboard, click <strong>Restock with AI</strong> on <em>Artisan Cold Brew</em> (or select <code class="mono">SKU-BEV-001</code>, Qty <code class="mono">50</code>, <strong>Travel Cost</strong>) and click <strong>Compare All 4</strong>.
+          </p>
+          <div class="say-box">
+            <strong>What to say:</strong> "Notice WH-CENTRAL has 0 stock so it is skipped as a goal and only used as a road node, while WH-WEST has 20 (&lt;50) so it's also ineligible. BFS takes the 2-hop congested Crosstown Skyway at high cost; DFS plunges north on a suboptimal detour; UCS and A* both find the optimal 6-hop arterial path to WH-BAY, while A* expands far fewer nodes because our Haversine heuristic prunes the western decoy streets."
+          </div>
+        </div>
+      </label>
+
+      <label class="step-check">
+        <input type="checkbox" class="demo-check" data-key="s3" />
+        <div>
+          <strong>Step 3: Show Landed Cost ($) Trade-Off (Price vs. Distance)</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">
+            Switch Optimization Objective to <strong>Landed Cost ($)</strong> for <code class="mono">SKU-BEV-001</code> Qty <code class="mono">50</code> and click <strong>Compare All 4</strong>.
+          </p>
+          <div class="say-box">
+            <strong>What to say:</strong> "In Landed Cost mode, we connect every stocked warehouse to a virtual SUPER_GOAL weighted by unit price plus dispatch fee. A* still stays admissible and optimal—now driving slightly farther past WH-BAY to WH-HARBOR because its bulk unit price ($13.50 vs $19.50) yields a lower total landed cost."
+          </div>
+        </div>
+      </label>
+
+      <label class="step-check">
+        <input type="checkbox" class="demo-check" data-key="s4" />
+        <div>
+          <strong>Step 4: Demonstrate Multi-Stop Split-Order Restock (SKU-DAI-002, Qty 80)</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">
+            Select <strong>Organic Oat Milk (<code class="mono">SKU-DAI-002</code>)</strong>, Qty <code class="mono">80</code>, ensure <strong>Allow Split-Order Multi-Stop</strong> is checked, and run <strong>A*</strong>. Use the Replay Scrubber and Leg Filter!
+          </p>
+          <div class="say-box">
+            <strong>What to say:</strong> "No single warehouse holds 80 crates of Oat Milk, so our split-order planner sequentially runs A* from stop to stop—picking up across multiple amber-bar warehouses before returning to s₀, with each leg animated separately in 3D."
+          </div>
+        </div>
+      </label>
+
+      <label class="step-check">
+        <input type="checkbox" class="demo-check" data-key="s5" />
+        <div>
+          <strong>Step 5: Live Road Closure Rerouting (Switch to Supply Admin)</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">
+            Sign Out and click <strong>Demo Supply Admin</strong>. In the 3D Lab, click any road on A*'s optimal route, toggle <strong>Road Closure (Blocked)</strong> -> <strong>Apply Road Update</strong>, and re-run <strong>A*</strong>.
+          </p>
+          <div class="say-box">
+            <strong>What to say:</strong> "Because routes are never hardcoded, blocking a road updates PostgreSQL and immediately forces A* to compute a valid bypass route around the red barrier."
+          </div>
+        </div>
+      </label>
+
+      <label class="step-check">
+        <input type="checkbox" class="demo-check" data-key="s6" />
+        <div>
+          <strong>Step 6: Atomic Fulfillment &amp; Audit History Replay</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted);">
+            Click <strong>Confirm &amp; Fulfill Restock</strong>, verify stock balances updated in <strong>Inventory Matrix</strong>, then open <strong>Request History</strong> and click <strong>Open 3D Replay</strong> on any past order.
+          </p>
+          <div class="say-box">
+            <strong>What to say:</strong> "Fulfillment executes inside a PostgreSQL SELECT FOR UPDATE transaction—atomically deducting wholesale stock and crediting retail stock—and every search trace is saved as JSONB so we can replay historical runs anytime."
+          </div>
+        </div>
+      </label>
+    </section>
+
+    <!-- SECTION 7: VIVA Q&A -->
+    <section id="viva-qa" class="section">
+      <span class="hero-badge">Defense &amp; Viva Prep</span>
+      <h2>Likely Instructor Questions &amp; Crisp Answers</h2>
+      <p class="lead">
+        Click any question below to reveal the exact technical answer backed by our implementation.
+      </p>
+
+      <div class="qa-item">
+        <button class="qa-q">1. Why is your A* heuristic guaranteed to be admissible and consistent? <span>+</span></button>
+        <div class="qa-a">
+          In <code class="mono">heuristics.py</code>, <code class="mono">h(n)</code> uses the minimum straight-line Haversine distance to any eligible goal node. Because every seeded road edge has <code class="mono">distance_km &gt;= straight_line_km</code> and <code class="mono">traffic_multiplier &gt;= 1.0</code>, actual road cost can never be less than straight-line distance—making <code class="mono">h(n)</code> admissible. And because Haversine great-circle distance satisfies the triangle inequality on a sphere, <code class="mono">h(u) &lt;= cost(u, v) + h(v)</code> holds for every edge, guaranteeing consistency.
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-q">2. How do you handle multiple wholesale goals in A* without running A* N separate times? <span>+</span></button>
+        <div class="qa-a">
+          We define a multi-goal predicate <code class="mono">IsGoal(n)</code> in <code class="mono">SupplyProblem</code> and compute <code class="mono">h(n) = min_{g in EligibleGoals} h_to(n, g)</code>. Taking the minimum over admissible/consistent heuristics preserves both admissibility and consistency, so a single A* execution finds the optimal path to the best eligible warehouse.
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-q">3. How does Landed Cost mode remain optimal when warehouses have different prices? <span>+</span></button>
+        <div class="qa-a">
+          We model procurement cost <code class="mono">P(g) = qty * unit_price + dispatch_fee</code> as a terminal edge from each eligible warehouse <code class="mono">g</code> to a virtual <code class="mono">SUPER_GOAL</code> node. When UCS or A* pops a warehouse <code class="mono">g</code>, it pushes <code class="mono">(g -&gt; SUPER_GOAL)</code> with total landed cost onto the min-heap and only terminates when <code class="mono">SUPER_GOAL</code> itself is popped—never terminating early on a closer-but-more-expensive warehouse.
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-q">4. Why did you keep ai_engine/ completely separate from FastAPI and SQLAlchemy? <span>+</span></button>
+        <div class="qa-a">
+          So the AI algorithms remain 100% pure Python with zero web/database coupling. We even have an automated AST unit test (<code class="mono">test_ai_engine_has_zero_forbidden_imports</code>) that parses every file in <code class="mono">backend/app/ai_engine/</code> to verify no FastAPI, SQLAlchemy, or psycopg imports exist.
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-q">5. How do you prevent race conditions if two managers fulfill orders from the same warehouse? <span>+</span></button>
+        <div class="qa-a">
+          <code class="mono">StoreInventoryRepository.fulfill_supply_request_atomic()</code> acquires PostgreSQL <code class="mono">SELECT ... FOR UPDATE</code> row locks on the <code class="mono">supply_requests</code> row and all involved <code class="mono">inventory</code> rows sorted by ID (preventing deadlocks), re-checks stock inside the transaction, and rolls back with HTTP <code class="mono">409 Conflict</code> if stock became insufficient.
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <button class="qa-q">6. Why use Sequential Multi-Stop Search for Split Orders instead of a greedy SQL query? <span>+</span></button>
+        <div class="qa-a">
+          In split-order mode, each leg from the truck's current node to the next stocked warehouse executes the user's chosen search algorithm (BFS, DFS, UCS, or A*) over the live road graph with full <code class="mono">visited_order</code> and <code class="mono">frontier_snapshots</code> traces—so every hop respects road closures, traffic, and one-way streets.
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const LAYER_DETAILS = {
+    presentation: {
+      title: "Presentation Layer (frontend/src/)",
+      summary: "Built with React 18, TypeScript, Tailwind CSS, @react-three/fiber (Three.js), and Recharts. Never calls fetch() directly inside components—all HTTP requests flow through src/api/client.ts with automatic JWT Bearer injection and 401 logout handling.",
+      files: ["src/pages/RouteLabPage.tsx", "src/components/network3d/SupplyNetwork3D.tsx", "src/hooks/useSearchReplay.ts", "src/components/lab/AlgorithmComparisonPanel.tsx"]
+    },
+    api: {
+      title: "API & RBAC Layer (backend/app/api/ & core/)",
+      summary: "17 FastAPI REST endpoints validated by Pydantic v2 schemas. Passwords use Argon2 via pwdlib; sessions use HS256 JWT tokens. Role dependencies separate RETAIL_MANAGER (branch-scoped) from SUPPLY_ADMIN (network disruptions & wholesale pricing).",
+      files: ["app/core/security.py", "app/api/deps.py", "app/api/routes/auth.py", "app/api/routes/supply_requests.py", "app/main.py"]
+    },
+    service: {
+      title: "Service Orchestration Layer (backend/app/services/)",
+      summary: "Bridges PostgreSQL and the pure AI engine. build_supply_network_snapshot() translates ORM rows into an immutable SupplyNetwork, runs single or all-4 comparison, and persists SupplyRequest, SearchRun, and SearchRunLeg JSONB records.",
+      files: ["app/services/supply_search_service.py", "app/services/fulfillment_service.py"]
+    },
+    ai: {
+      title: "Pure-Python AI Engine (backend/app/ai_engine/)",
+      summary: "Zero external dependencies. Implements SupplyProblem, Haversine multi-goal heuristics, BFS, iterative DFS, UCS, A* (with goal-check-on-pop and virtual SUPER_GOAL), and sequential multi-stop split-order planning.",
+      files: ["app/ai_engine/models.py", "app/ai_engine/heuristics.py", "app/ai_engine/state_space.py", "app/ai_engine/algorithms/*.py", "app/ai_engine/split_planner.py"]
+    },
+    persistence: {
+      title: "PostgreSQL 16 Persistence Layer (backend/app/models/ & repositories/)",
+      summary: "9 normalized relational tables managed by SQLAlchemy 2.0 and Alembic migrations. Enforces CHECK (quantity >= 0), JSONB search trace storage, and SELECT ... FOR UPDATE atomic multi-supplier fulfillment.",
+      files: ["app/models/*.py", "alembic/versions/20261217_0001_initial_schema.py", "app/db/seed.py", "app/repositories/inventory_repo.py"]
+    }
+  };
+
+  const ALGO_DETAILS = {
+    BFS: {
+      title: "Breadth-First Search (bfs.py)",
+      structure: "collections.deque (FIFO Queue) + enqueued set",
+      behavior: "Expands level by level. Guarantees the fewest road hops, completely ignoring distance, traffic multipliers, tolls, and wholesale prices. On SKU-BEV-001 (Qty 50), BFS takes the 2-hop congested Crosstown Skyway at very high travel cost."
+    },
+    DFS: {
+      title: "Depth-First Search (dfs.py)",
+      structure: "Iterative LIFO Python stack + closed_set cycle guard",
+      behavior: "Pushes sorted neighbors in reverse order so the lowest node ID is popped first. Plunges deeply along its first northern corridor (RET-DT -> INT-01 -> INT-02 -> RET-NR -> INT-03 -> INT-04 -> WH-NORTH), demonstrating completeness on finite graphs but non-optimality."
+    },
+    UCS: {
+      title: "Uniform Cost Search (ucs.py)",
+      structure: "heapq Min-Heap ordered by cumulative g(n)",
+      behavior: "Checks IsGoal(n) strictly on pop (and pops virtual SUPER_GOAL in LANDED_COST mode). Provably optimal on positive edge costs, but expands outward blindly in all directions—including western decoy intersections (INT-21, INT-22, INT-23)."
+    },
+    ASTAR: {
+      title: "A* Search (astar.py)",
+      structure: "heapq Min-Heap ordered by f(n) = g(n) + h(n), tie-breaking on lower h(n)",
+      behavior: "Uses our admissible & consistent multi-goal Haversine heuristic h(n). Guarantees the exact same optimal cost as UCS while pruning away-from-goal branches—expanding ~65% fewer nodes on the seeded 32-node city network."
+    },
+    SPLIT: {
+      title: "Sequential Multi-Stop Split-Order Planner (split_planner.py)",
+      structure: "Iterative leg execution over BFS / DFS / UCS / A*",
+      behavior: "Activates automatically when allow_split_order=True and no single warehouse has enough stock (e.g., SKU-DAI-002 Qty 80). Checks total network stock >= demand, then runs the chosen algorithm leg-by-leg from current node to stocked warehouses until demand reaches 0, followed by an optional RETURN leg."
+    }
+  };
+
+  // Sidebar section switching
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.target).classList.add("active");
+    });
+  });
+
+  // Layer architecture inspector
+  function renderLayer(key) {
+    const info = LAYER_DETAILS[key];
+    document.getElementById("layer-detail-box").innerHTML = `
+      <h3 style="margin-top:0;color:#67e8f9;">${info.title}</h3>
+      <p style="font-size:13.5px;color:#cbd5e1;margin:6px 0 10px;">${info.summary}</p>
+      <div style="font-size:12px;color:var(--muted);">
+        <strong>Key Files:</strong> ${info.files.map((f) => `<code class="mono" style="color:#e2e8f0;margin-right:8px;">${f}</code>`).join("")}
+      </div>
+    `;
+  }
+  document.querySelectorAll(".layer-item").forEach((item) => {
+    item.addEventListener("click", () => {
+      document.querySelectorAll(".layer-item").forEach((i) => i.classList.remove("selected"));
+      item.classList.add("selected");
+      renderLayer(item.dataset.layer);
+    });
+  });
+  renderLayer("presentation");
+
+  // Algorithm inspector
+  function renderAlgo(key) {
+    const info = ALGO_DETAILS[key];
+    document.getElementById("algo-detail-box").innerHTML = `
+      <h4 style="margin:0 0 6px;color:#67e8f9;font-size:15px;">${info.title}</h4>
+      <p style="margin:0 0 8px;font-size:12.5px;color:var(--amber);"><strong>Data Structure:</strong> <span class="mono">${info.structure}</span></p>
+      <p style="margin:0;font-size:13.5px;color:#cbd5e1;">${info.behavior}</p>
+    `;
+  }
+  document.querySelectorAll(".algo-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".algo-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAlgo(btn.dataset.algo);
+    });
+  });
+  renderAlgo("BFS");
+
+  // Viva Q&A accordion
+  document.querySelectorAll(".qa-q").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const parent = btn.parentElement;
+      const isOpen = parent.classList.toggle("open");
+      btn.querySelector("span").textContent = isOpen ? "−" : "+";
+    });
+  });
+
+  // Demo checklist persistence
+  const STORAGE_KEY = "supplytwin_manual_checks_v1";
+  const savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  const checkboxes = document.querySelectorAll(".demo-check");
+
+  function updateProgress() {
+    const total = checkboxes.length;
+    const done = Array.from(checkboxes).filter((c) => c.checked).length;
+    document.getElementById("progress-label").textContent = `${done} / ${total}`;
+    document.getElementById("progress-fill").style.width = `${Math.round((done / total) * 100)}%`;
+  }
+
+  checkboxes.forEach((cb) => {
+    const key = cb.dataset.key;
+    cb.checked = Boolean(savedChecks[key]);
+    cb.addEventListener("change", () => {
+      savedChecks[key] = cb.checked;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks));
+      updateProgress();
+    });
+  });
+  updateProgress();
+</script>
+</body>
+</html>
